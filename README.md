@@ -18,6 +18,22 @@ Start a run, choose Easy, Normal, or Hard, or open Records. L opens practice.
 
 Ten gunmen. The one you pick is you. The opponent is never the same fighter. Tap the highlighted portrait again to duel.
 
+## Duel
+
+![A duel on both screens, waiting on Hold Gun](images/duel.jpg)
+
+Hold the gun on the touch screen to start the draw. The top screen is the full view. The bottom screen is the same scene, framed for the touch screen, with your health and bullets along the bottom.
+
+## Minigames
+
+![Thrown bottles, aim line on both screens](images/bottles.jpg)
+
+Bottles thrown at you.
+
+![Bottles on a rack, with the tree at the right](images/gallery.jpg)
+
+Bottles on a rack.
+
 ## Practice
 
 ![Practice, with endless shot records above the saloon menu](images/practice.jpg)
