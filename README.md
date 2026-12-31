@@ -2,7 +2,7 @@
 
 An unofficial Nintendo 3DS port of the Flash game [GunBlood](https://www.gunblood.com/) by Wolf Games. It is not affiliated with Wolf Games.
 
-You pick a gunman, then duel through nine levels. Levels 3, 5, 7, and 9 open with a minigame: bottles thrown at you, bottles on a rack, birds, then knives. Scoring follows the original game. Your best run is kept on the title screen.
+You pick a gunman, then duel through nine levels. Levels 3, 5, 7, and 9 open with a minigame: bottles thrown at you, bottles balanced on the assistant, birds, then knives. Scoring follows the original game. Your best run is kept on the title screen.
 
 Hold the gun on the touch screen to start a draw. Tap, L, or R fires. A head shot or an empty life bar drops them. Dying in a duel sends you back to the start of the run. Clearing level 9 makes you the most feared.
 
