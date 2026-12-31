@@ -29,6 +29,6 @@ Practice any level or minigame without writing it onto your campaign record. End
 Download [1.0.0](https://github.com/BulbaTrainerYT/gunblood-3ds/releases/tag/1.0.0).
 
 - `gunblood.cia` installs with [FBI](https://github.com/Steveice10/FBI) or [3dsDL](https://github.com/ankushKun/3dsDL).
-- `gunblood.3dsx` runs from the Homebrew Launcher.
+- `gunblood.3dsx` runs from the [Homebrew Launcher](https://github.com/devkitPro/3ds-hbmenu).
 
 You need a 3DS with homebrew already set up. Build from source with devkitARM: `make`.
