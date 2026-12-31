@@ -22,7 +22,7 @@ Ten gunmen. The one you pick is you. The opponent is never the same fighter. Tap
 
 ![Practice, with endless shot records above the saloon menu](images/practice.jpg)
 
-Practice any level or minigame without writing it onto your campaign record. Endless bottles and endless knives keep going until you lose all of your health. Those high scores count how many you shot, on each difficulty. A lost hat from practice stays in that round only. It is not carried into the next practice round or the main game.
+Practice any level or minigame without writing it onto your campaign record. Endless bottles and endless knives keep going until you lose all of your health. Those high scores count how many you shot, on each difficulty.
 
 ## Play it
 
