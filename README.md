@@ -1,0 +1,34 @@
+# GunBlood 3DS
+
+An unofficial Nintendo 3DS port of the Flash game [GunBlood](https://www.gunblood.com/) by Wolf Games. It is not affiliated with Wolf Games.
+
+You pick a gunman, then duel through nine levels. Levels 3, 5, 7, and 9 open with a minigame: bottles thrown at you, bottles on a rack, birds, then knives. Scoring follows the original game. Your best run is kept on the title screen.
+
+Hold the gun on the touch screen to start a draw. Tap, L, or R fires. A head shot or an empty life bar drops them. Dying in a duel sends you back to the start of the run. Clearing level 9 makes you the most feared.
+
+## Title
+
+![Title screen, with the GunBlood logo, high score, Start, difficulty, and Records](images/title.jpg)
+
+Start a run, choose Easy, Normal, or Hard, or open Records. L opens practice.
+
+## Characters
+
+![Character select, ten gunmen under Choose Character](images/characters.jpg)
+
+Ten gunmen. The one you pick is you. The opponent is never the same fighter. Tap the highlighted portrait again to duel.
+
+## Practice
+
+![Practice, with endless shot records above the saloon menu](images/practice.jpg)
+
+Practice any level or minigame without writing it onto your campaign record. Endless bottles and endless knives keep going until you lose all of your health. Those high scores count how many you shot, on each difficulty. A lost hat from practice stays in that round only. It is not carried into the next practice round or the main game.
+
+## Play it
+
+Download [1.0.0](https://github.com/BulbaTrainerYT/gunblood-3ds/releases/tag/1.0.0).
+
+- `gunblood.cia` installs with FBI.
+- `gunblood.3dsx` runs from the Homebrew Launcher.
+
+You need a 3DS with homebrew already set up. Build from source with devkitARM: `make`.
