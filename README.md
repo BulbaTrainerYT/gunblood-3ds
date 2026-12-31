@@ -28,11 +28,11 @@ Hold the gun on the touch screen to start the draw. The top screen is the full v
 
 ![Thrown bottles, aim line on both screens](images/bottles.jpg)
 
-Bottles thrown at you.
+Bottles being thrown at you by the assistant.
 
 ![Bottles on a rack, with the tree at the right](images/gallery.jpg)
 
-Bottles on a rack.
+Bottles balanced on the assistant.
 
 ## Practice
 
