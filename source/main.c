@@ -97,7 +97,7 @@ static Sfx sfx_gun, sfx_cock, sfx_dry, sfx_hit, sfx_fall, sfx_heart, sfx_smash, 
 static Sfx sfx_chime, sfx_monitor, sfx_throw, sfx_knife, sfx_quack, sfx_whiz, sfx_spin, sfx_tick, sfx_music;
 static Sfx sfx_throwv[4];
 static Sfx sfx_stab[3];
-static int g_csnd, g_audio, g_music, g_asleep;
+static int g_csnd, g_audio, g_music, g_asleep, g_sound_cut;
 static aptHookCookie g_apt_cookie;
 static int g_state, g_level, g_you, g_foe, g_bonus, g_bonuslevel;
 static int g_practice, g_endless, g_prac_i, g_force_bonus, g_prac_you, g_you_main, g_you_saved;
@@ -409,11 +409,16 @@ static void music_stop(void)
 	ndspChnWaveBufClear(22);
 }
 
-/* CSND keeps playing after Home or a closed lid unless the channels are cut. */
+/* CSND keeps playing after Home or a closed lid unless the channels are cut.
+   The command buffer is already unmapped on exit, and after the first cut,
+   so a second halt is a write to nothing. */
 static void sound_halt(void)
 {
 	int ch;
 	g_music = 0;
+	if (g_sound_cut)
+		return;
+	g_sound_cut = 1;
 	if (g_csnd) {
 		for (ch = 0; ch < 32; ch++)
 			CSND_SetPlayStateR((u32)ch, 0);
@@ -428,11 +433,15 @@ static void sound_halt(void)
 static void apt_event(APT_HookType hook, void *param)
 {
 	(void)param;
-	if (hook == APTHOOK_ONSUSPEND || hook == APTHOOK_ONSLEEP || hook == APTHOOK_ONEXIT) {
+	if (hook == APTHOOK_ONSUSPEND || hook == APTHOOK_ONSLEEP) {
 		g_asleep = 1;
 		sound_halt();
 	} else if (hook == APTHOOK_ONRESTORE || hook == APTHOOK_ONWAKEUP) {
 		g_asleep = 0;
+		g_sound_cut = 0;
+	} else if (hook == APTHOOK_ONEXIT) {
+		g_asleep = 1;
+		g_music = 0;
 	}
 }
 
