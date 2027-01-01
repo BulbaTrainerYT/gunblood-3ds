@@ -97,7 +97,8 @@ static Sfx sfx_gun, sfx_cock, sfx_dry, sfx_hit, sfx_fall, sfx_heart, sfx_smash, 
 static Sfx sfx_chime, sfx_monitor, sfx_throw, sfx_knife, sfx_quack, sfx_whiz, sfx_spin, sfx_tick, sfx_music;
 static Sfx sfx_throwv[4];
 static Sfx sfx_stab[3];
-static int g_csnd, g_audio, g_music;
+static int g_csnd, g_audio, g_music, g_asleep;
+static aptHookCookie g_apt_cookie;
 static int g_state, g_level, g_you, g_foe, g_bonus, g_bonuslevel;
 static int g_practice, g_endless, g_prac_i, g_force_bonus, g_prac_you, g_you_main, g_you_saved;
 static int g_end_best[2][3];
@@ -401,11 +402,38 @@ static void music_stop(void)
 		return;
 	g_music = 0;
 	if (g_csnd) {
-		CSND_SetPlayState(22, 0);
-		csndExecCmds(0);
+		CSND_SetPlayStateR(22, 0);
+		csndExecCmds(true);
 		return;
 	}
 	ndspChnWaveBufClear(22);
+}
+
+/* CSND keeps playing after Home or a closed lid unless the channels are cut. */
+static void sound_halt(void)
+{
+	int ch;
+	g_music = 0;
+	if (g_csnd) {
+		for (ch = 0; ch < 32; ch++)
+			CSND_SetPlayStateR((u32)ch, 0);
+		csndExecCmds(true);
+	}
+	if (g_audio) {
+		for (ch = 0; ch < 24; ch++)
+			ndspChnWaveBufClear(ch);
+	}
+}
+
+static void apt_event(APT_HookType hook, void *param)
+{
+	(void)param;
+	if (hook == APTHOOK_ONSUSPEND || hook == APTHOOK_ONSLEEP || hook == APTHOOK_ONEXIT) {
+		g_asleep = 1;
+		sound_halt();
+	} else if (hook == APTHOOK_ONRESTORE || hook == APTHOOK_ONWAKEUP) {
+		g_asleep = 0;
+	}
 }
 
 static void fb_fill(u8 *fb, int dst_w, int x, int y, int w, int h, int r, int g, int b)
@@ -1787,21 +1815,27 @@ static float uny(float py)
 	return (py - g_map_oy) / g_map_sy;
 }
 
-/* compnum = ]![gamelevel]. Same costume as the player uses the next slot. Never 0. */
+/* compnum = ]![gamelevel]. The same costume as the player takes the next slot,
+   and _root["null "] stays set so every later level stays shifted. A 0 is not a costume. */
 static int foe_index(void)
 {
 	int lv = g_level;
-	int n, i;
+	int n, i, shift = 0;
 	if (lv < 1)
 		lv = 1;
-	if (lv > 10)
-		lv = 10;
-	n = k_order[lv];
-	if (n == g_you + 1 || n <= 0) {
-		int n2 = (lv < 10) ? k_order[lv + 1] : 0;
-		if (n2 > 0 && n2 != g_you + 1)
-			n = n2;
+	if (lv > 9)
+		lv = 9;
+	if (!g_practice) {
+		for (i = 1; i <= lv; i++) {
+			if (k_order[i] == g_you + 1) {
+				shift = 1;
+				break;
+			}
+		}
 	}
+	n = k_order[lv];
+	if (n == g_you + 1 || shift)
+		n = k_order[lv + 1];
 	if (n <= 0 || n > 10 || n == g_you + 1) {
 		for (i = 1; i <= 10; i++) {
 			if (i != g_you + 1) {
@@ -4224,6 +4258,7 @@ int main(int argc, char **argv)
 	(void)argc;
 	(void)argv;
 	gfxInitDefault();
+	aptHook(&g_apt_cookie, apt_event, NULL);
 	romfsInit();
 	if (R_SUCCEEDED(csndInit()))
 		g_csnd = 1;
@@ -4300,7 +4335,9 @@ int main(int argc, char **argv)
 			dt = 0;
 		if (dt > 50)
 			dt = 50;
-		if (g_state == ST_TITLE || g_state == ST_PICK || g_state == ST_RECORDS || g_state == ST_PRACTICE || g_state == ST_PRAC_PICK)
+		if (g_asleep)
+			music_stop();
+		else if (g_state == ST_TITLE || g_state == ST_PICK || g_state == ST_RECORDS || g_state == ST_PRACTICE || g_state == ST_PRAC_PICK)
 			music_start();
 		else
 			music_stop();
